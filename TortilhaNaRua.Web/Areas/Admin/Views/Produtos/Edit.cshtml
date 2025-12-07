@@ -1,0 +1,70 @@
+@model TortilhaNaRua.Core.ViewModels.ProdutoViewModel
+
+@{
+    ViewData["Title"] = "Editar Produto";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header fw-bold" style="background-color: #006847; color: white;">
+                    <i class="bi bi-pencil"></i> Editar Produto
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome do Produto *</label>
+                            <input type="text" class="form-control" id="nome" name="nome" asp-for="Nome" required>
+                            <span class="text-danger">@Html.ValidationMessageFor(m => m.Nome)</span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="descricao" class="form-label">Descrição</label>
+                            <textarea class="form-control" id="descricao" name="descricao" rows="3" asp-for="Descricao"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="preco" class="form-label">Preço (R$) *</label>
+                            <input type="number" class="form-control" id="preco" name="preco" step="0.01" asp-for="Preco" required>
+                            <span class="text-danger">@Html.ValidationMessageFor(m => m.Preco)</span>
+                        </div>
+
+                        <div class="mb-3">
+                            @if (!string.IsNullOrEmpty(Model.ImagemUrlAtual))
+                            {
+                                <div class="mb-2">
+                                    <label>Imagem Atual:</label>
+                                    <div>
+                                        <img src="@Model.ImagemUrlAtual" alt="Imagem atual" style="max-height: 150px; max-width: 200px;">
+                                    </div>
+                                </div>
+                            }
+                            <label for="imagemUpload" class="form-label">Atualizar Imagem</label>
+                            <input type="file" class="form-control" id="imagemUpload" name="imagemUpload" accept="image/*" asp-for="ImagemUpload">
+                            <small class="text-muted">Deixe em branco para manter a imagem atual</small>
+                        </div>
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                @Html.ValidationSummary(true)
+                            </div>
+                        }
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                <i class="bi bi-check-circle"></i> Salvar Alterações
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Voltar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,103 @@
+@model List<TortilhaNaRua.Core.Models.ItemPedido>
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container my-5">
+    <h1 class="mb-4" style="color: #C8102E;">
+        <i class="bi bi-credit-card"></i> Checkout
+    </h1>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning text-dark fw-bold">
+                    <i class="bi bi-box"></i> Resumo do Pedido
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr style="background-color: #f8f9fa;">
+                                <th>Produto</th>
+                                <th class="text-center">Qtd</th>
+                                <th class="text-end">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Produto.Nome</td>
+                                    <td class="text-center">@item.Quantidade</td>
+                                    <td class="text-end">R$ @item.Subtotal.ToString("F2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <hr>
+                    <div class="d-flex justify-content-end">
+                        <h5>
+                            Total: <span class="text-danger" style="font-size: 1.5rem;">R$ @Model.Sum(i => i.Subtotal).ToString("F2")</span>
+                        </h5>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark fw-bold">
+                    <i class="bi bi-wallet2"></i> Método de Pagamento
+                </div>
+                <div class="card-body">
+                    <form method="post" asp-action="Finalizar">
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="metodoPagamento" id="pix" value="PIX" required>
+                                <label class="form-check-label" for="pix">
+                                    <i class="bi bi-qr-code"></i> PIX (Instantâneo)
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="metodoPagamento" id="cartao" value="Cartão Crédito">
+                                <label class="form-check-label" for="cartao">
+                                    <i class="bi bi-credit-card"></i> Cartão de Crédito
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="metodoPagamento" id="dinheiro" value="Dinheiro">
+                                <label class="form-check-label" for="dinheiro">
+                                    <i class="bi bi-cash-coin"></i> Dinheiro (Na retirada)
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg fw-bold">
+                                <i class="bi bi-check-circle"></i> Confirmar Pedido
+                            </button>
+                            <a asp-controller="Carrinho" asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Voltar ao Carrinho
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-success">
+                <div class="card-body text-center">
+                    <i class="bi bi-shield-check text-success" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-3 text-success fw-bold">Compra Segura</h5>
+                    <p class="text-muted small">Seus dados estão protegidos e criptografados.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

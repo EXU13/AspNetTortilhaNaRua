@@ -1,0 +1,54 @@
+@model TortilhaNaRua.Core.Models.Usuario
+
+@{
+    ViewData["Title"] = "Cadastro";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-body">
+                <h1 class="card-title mb-4 text-center" style="color: #C8102E;">
+                    <i class="bi bi-person-plus"></i> Cadastrar
+                </h1>
+                
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="nome" class="form-label">Nome Completo</label>
+                        <input type="text" class="form-control" id="nome" name="nome" required placeholder="Seu nome completo" asp-for="Nome">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required placeholder="seu@email.com" asp-for="Email">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="senha" class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="senha" name="senha" required placeholder="Crie uma senha segura">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirmaSenha" class="form-label">Confirmar Senha</label>
+                        <input type="password" class="form-control" id="confirmaSenha" name="confirmaSenha" required placeholder="Confirme a senha">
+                    </div>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @Html.ValidationSummary(true)
+                        </div>
+                    }
+
+                    <button type="submit" class="btn btn-warning w-100 fw-bold mb-2">
+                        <i class="bi bi-person-check"></i> Cadastrar
+                    </button>
+                    
+                    <a href="@Url.Action("Login")" class="btn btn-outline-secondary w-100">
+                        Voltar ao Login
+                    </a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

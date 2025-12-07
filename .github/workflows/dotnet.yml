@@ -1,0 +1,41 @@
+name: .NET Build
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '9.0.x'
+
+    - name: Restore
+      run: dotnet restore
+
+    - name: Build
+      run: dotnet build --no-restore --configuration Release --nologo
+
+    - name: Run migrations (if needed)
+      if: false
+      run: |
+        # Disabled by default in CI. Enable only if you have proper environment for DB.
+        dotnet tool restore || true
+
+    - name: Publish Web Project
+      run: dotnet publish TortilhaNaRua.Web -c Release -o ./publish
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: published-web
+        path: ./publish

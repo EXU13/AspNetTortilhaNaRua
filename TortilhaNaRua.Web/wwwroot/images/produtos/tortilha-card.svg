@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#FDB913"/>
+  <circle cx="200" cy="150" r="100" fill="#C8102E"/>
+  <text x="200" y="160" font-size="32" font-weight="bold" text-anchor="middle" fill="white" font-family="Arial">TACO</text>
+  <text x="200" y="190" font-size="16" text-anchor="middle" fill="white" font-family="Arial">Taco de Carnitas</text>
+</svg>

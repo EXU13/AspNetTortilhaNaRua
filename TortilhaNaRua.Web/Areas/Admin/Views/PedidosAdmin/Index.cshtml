@@ -1,0 +1,172 @@
+@model List<TortilhaNaRua.Core.Models.Pedido>
+
+@{
+    ViewData["Title"] = "Pedidos em Tempo Real";
+}
+
+<div class="container-fluid my-4">
+    <h1 class="mb-4" style="color: #C8102E;">
+        <i class="bi bi-clipboard-check"></i> Pedidos Ativos (Tempo Real)
+    </h1>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-info-circle"></i> Nenhum pedido ativo no momento.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered" id="pedidosTable">
+                <thead style="background-color: #C8102E; color: white;">
+                    <tr>
+                        <th width="10%"><i class="bi bi-hash"></i> ID</th>
+                        <th width="20%"><i class="bi bi-person"></i> Cliente</th>
+                        <th width="15%"><i class="bi bi-calendar"></i> Data</th>
+                        <th width="15%"><i class="bi bi-coin"></i> Total</th>
+                        <th width="15%"><i class="bi bi-info-circle"></i> Status</th>
+                        <th width="25%"><i class="bi bi-gear"></i> Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var pedido in Model)
+                    {
+                        var statusClass = pedido.Status == TortilhaNaRua.Core.Enums.StatusPedido.Recebido ? "table-danger" :
+                                          pedido.Status == TortilhaNaRua.Core.Enums.StatusPedido.EmPreparo ? "table-warning" :
+                                          pedido.Status == TortilhaNaRua.Core.Enums.StatusPedido.Pronto ? "table-info" : "table-success";
+
+                        <tr id="pedido-@pedido.Id" class="@statusClass">
+                            <td><strong>#@pedido.Id</strong></td>
+                            <td>@pedido.Usuario.Nome</td>
+                            <td>@pedido.Data.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="fw-bold text-danger">R$ @pedido.Total.ToString("F2")</td>
+                            <td id="status-@pedido.Id">
+                                <span class="badge" style="background-color: #C8102E;">@pedido.Status.ToString()</span>
+                            </td>
+                            <td>
+                                <form asp-action="AlterarStatus" method="post" class="d-inline">
+                                    <input type="hidden" name="pedidoId" value="@pedido.Id" />
+                                    
+                                    @if (pedido.Status == TortilhaNaRua.Core.Enums.StatusPedido.Recebido)
+                                    {
+                                        <button type="submit" name="novoStatus" value="EmPreparo" class="btn btn-sm btn-primary" title="Iniciar preparo">
+                                            <i class="bi bi-play-fill"></i> Iniciar
+                                        </button>
+                                    }
+                                    else if (pedido.Status == TortilhaNaRua.Core.Enums.StatusPedido.EmPreparo)
+                                    {
+                                        <button type="submit" name="novoStatus" value="Pronto" class="btn btn-sm btn-success" title="Marcar como pronto">
+                                            <i class="bi bi-check-circle"></i> Pronto
+                                        </button>
+                                    }
+                                    else if (pedido.Status == TortilhaNaRua.Core.Enums.StatusPedido.Pronto)
+                                    {
+                                        <button type="submit" name="novoStatus" value="Entregue" class="btn btn-sm btn-info" title="Marcar como entregue">
+                                            <i class="bi bi-box-seam"></i> Entregue
+                                        </button>
+                                    }
+                                </form>
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#detailsModal@pedido.Id" title="Ver detalhes">
+                                    <i class="bi bi-eye"></i> Detalhes
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="btn btn-outline-secondary mt-3">
+        <i class="bi bi-arrow-left"></i> Voltar ao Dashboard
+    </a>
+</div>
+
+<!-- Modals de Detalhes -->
+@foreach (var pedido in Model)
+{
+    <div class="modal fade" id="detailsModal@pedido.Id" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #C8102E; color: white;">
+                    <h5 class="modal-title">Pedido #@pedido.Id - @pedido.Usuario.Nome</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="fw-bold mb-3">Itens do Pedido:</h6>
+                    <div class="table-responsive mb-3">
+                        <table class="table table-sm">
+                            <thead style="background-color: #f8f9fa;">
+                                <tr>
+                                    <th>Produto</th>
+                                    <th class="text-center">Qtd</th>
+                                    <th class="text-end">Preço</th>
+                                    <th class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in pedido.Itens)
+                                {
+                                    <tr>
+                                        <td>@item.Produto.Nome</td>
+                                        <td class="text-center">@item.Quantidade</td>
+                                        <td class="text-end">R$ @item.Produto.Preco.ToString("F2")</td>
+                                        <td class="text-end fw-bold">R$ @item.Subtotal.ToString("F2")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="text-muted mb-0">Data</p>
+                            <p>@pedido.Data.ToString("dd/MM/yyyy HH:mm")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p class="text-muted mb-0">Total</p>
+                            <p class="fw-bold text-danger">R$ @pedido.Total.ToString("F2")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+        var connection = new signalR.HubConnectionBuilder()
+            .withUrl("/pedidosHub")
+            .withAutomaticReconnect()
+            .build();
+
+        connection.on("ReceberNovoPedido", function (pedidoId) {
+            console.log("Novo pedido: " + pedidoId);
+            setTimeout(() => {
+                location.reload();
+            }, 1000);
+        });
+
+        connection.on("AtualizarStatusAdmin", function (pedidoId, novoStatus) {
+            var statusCell = document.getElementById(`status-${pedidoId}`);
+            var row = document.getElementById(`pedido-${pedidoId}`);
+            
+            if (statusCell && row) {
+                statusCell.innerHTML = `<span class="badge" style="background-color: #C8102E;">${novoStatus}</span>`;
+                
+                row.classList.remove('table-danger', 'table-warning', 'table-info', 'table-success');
+                
+                if (novoStatus === 'Recebido') row.classList.add('table-danger');
+                else if (novoStatus === 'EmPreparo') row.classList.add('table-warning');
+                else if (novoStatus === 'Pronto') row.classList.add('table-info');
+                else if (novoStatus === 'Entregue') row.classList.add('table-success');
+            }
+        });
+
+        connection.start().catch(function (err) {
+            return console.error(err.toString());
+        });
+    </script>
+}

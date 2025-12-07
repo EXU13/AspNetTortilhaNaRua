@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="jumbotron py-5" style="background: linear-gradient(135deg, #C8102E 0%, #006847 100%); color: white;">
+    <div class="container text-center">
+        <h1 class="display-3 fw-bold mb-4">
+            <i class="bi bi-shop"></i> Tortilha na Rua
+        </h1>
+        <p class="lead mb-4">
+            A melhor comida mexicana da região, entregue rapidinho no seu pedido!
+        </p>
+        @if (User.Identity.IsAuthenticated)
+        {
+            <a asp-controller="Menu" asp-action="Index" class="btn btn-warning btn-lg">
+                <i class="bi bi-book"></i> Ver Cardápio
+            </a>
+        }
+        else
+        {
+            <a asp-controller="Account" asp-action="Login" class="btn btn-light btn-lg me-2">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-warning btn-lg">
+                <i class="bi bi-person-plus"></i> Cadastrar-se
+            </a>
+        }
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm text-center h-100 border-0">
+                <div class="card-body">
+                    <i class="bi bi-lightning-charge-fill text-warning" style="font-size: 2rem;"></i>
+                    <h5 class="card-title mt-3 fw-bold">Rápido & Fresco</h5>
+                    <p class="card-text text-muted">Prepare no momento, entregue fresco!</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm text-center h-100 border-0">
+                <div class="card-body">
+                    <i class="bi bi-heart-fill text-danger" style="font-size: 2rem;"></i>
+                    <h5 class="card-title mt-3 fw-bold">Sabor Autêntico</h5>
+                    <p class="card-text text-muted">Receitas tradicionais mexicanas!</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm text-center h-100 border-0">
+                <div class="card-body">
+                    <i class="bi bi-shield-check text-success" style="font-size: 2rem;"></i>
+                    <h5 class="card-title mt-3 fw-bold">Seguro & Confiável</h5>
+                    <p class="card-text text-muted">Pagamento e entrega garantidos!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

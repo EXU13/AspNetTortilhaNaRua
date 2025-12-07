@@ -1,0 +1,64 @@
+@model List<TortilhaNaRua.Core.Models.Produto>
+
+@{
+    ViewData["Title"] = "Gerenciar Produtos";
+}
+
+<div class="container-fluid my-4">
+    <h1 class="mb-4" style="color: #C8102E;">
+        <i class="bi bi-box-seam"></i> Gerenciar Produtos
+    </h1>
+
+    <a asp-action="Create" class="btn btn-success mb-3">
+        <i class="bi bi-plus-circle"></i> Novo Produto
+    </a>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-info-circle"></i> Nenhum produto cadastrado ainda.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead style="background-color: #006847; color: white;">
+                    <tr>
+                        <th width="10%"><i class="bi bi-hash"></i> ID</th>
+                        <th width="25%"><i class="bi bi-box"></i> Nome</th>
+                        <th width="30%"><i class="bi bi-file-text"></i> Descrição</th>
+                        <th width="15%"><i class="bi bi-coin"></i> Preço</th>
+                        <th width="20%"><i class="bi bi-gear"></i> Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var produto in Model)
+                    {
+                        <tr>
+                            <td><strong>#@produto.Id</strong></td>
+                            <td>@produto.Nome</td>
+                            <td>@(produto.Descricao?.Length > 50 ? produto.Descricao.Substring(0, 50) + "..." : produto.Descricao)</td>
+                            <td class="fw-bold text-success">R$ @produto.Preco.ToString("F2")</td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@produto.Id" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-pencil"></i> Editar
+                                </a>
+                                <form asp-action="Delete" asp-route-id="@produto.Id" method="post" class="d-inline" 
+                                      onsubmit="return confirm('Tem certeza que deseja deletar este produto?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash"></i> Deletar
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="btn btn-outline-secondary mt-3">
+        <i class="bi bi-arrow-left"></i> Voltar ao Dashboard
+    </a>
+</div>

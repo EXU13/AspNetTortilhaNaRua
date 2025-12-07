@@ -1,0 +1,60 @@
+@model IEnumerable<TortilhaNaRua.Core.Models.Produto>
+
+@{
+    ViewData["Title"] = "Cardápio";
+}
+
+<div class="container my-5">
+    <h1 class="text-center mb-5 fw-bold" style="color: #C8102E;">
+        <i class="bi bi-book"></i> Nosso Cardápio Mexicano
+    </h1>
+    
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-info-circle"></i> 
+            <a asp-controller="Account" asp-action="Login">Faça login</a> ou 
+            <a asp-controller="Account" asp-action="Register">cadastre-se</a> 
+            para adicionar produtos ao carrinho.
+        </div>
+    }
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        @foreach (var produto in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <div style="background-color: #f8f9fa; height: 200px; display: flex; align-items: center; justify-content: center;">
+                        @if (!string.IsNullOrEmpty(produto.ImagemUrl))
+                        {
+                            <img src="@produto.ImagemUrl" class="card-img-top" alt="@produto.Nome" style="height: 100%; object-fit: cover; width: 100%;">
+                        }
+                        else
+                        {
+                            <i class="bi bi-image" style="font-size: 3rem; color: #ddd;"></i>
+                        }
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold" style="color: #006847;">@produto.Nome</h5>
+                        <p class="card-text text-muted">@produto.Descricao</p>
+                    </div>
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fs-5 fw-bold text-danger">R$ @produto.Preco.ToString("F2")</span>
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <a asp-controller="Carrinho" asp-action="Adicionar" asp-route-produtoId="@produto.Id" class="btn btn-warning btn-sm">
+                                <i class="bi bi-plus-circle"></i> Adicionar
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-warning btn-sm">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

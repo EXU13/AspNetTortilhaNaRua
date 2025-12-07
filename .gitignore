@@ -1,0 +1,61 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build
+bin/
+obj/
+
+# Rider
+.idea/
+
+# .NET
+*.dll
+*.exe
+*.pdb
+*.cache
+*.ilk
+*.log
+
+# Azure pipelines
+*.publishsettings
+
+# User-specific files
+*.db
+*.db-shm
+*.db-wal
+
+# ASP.NET
+appsettings.Development.json
+secrets.json
+
+# npm
+node_modules/
+
+# logs
+logs/
+
+# IDE
+.vscode/
+
+# Publish
+wwwroot/dist/
+
+# Mac
+.DS_Store
+
+# JetBrains
+*.iml
+
+# NuGet
+*.nupkg
+packages/
+
+# Coverage
+coverage/
+
+# Other
+*.userprefs

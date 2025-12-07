@@ -1,0 +1,62 @@
+@model List<TortilhaNaRua.Core.Models.Pedido>
+
+@{
+    ViewData["Title"] = "Meus Pedidos";
+}
+
+<div class="container my-5">
+    <h1 class="mb-4" style="color: #C8102E;">
+        <i class="bi bi-clock-history"></i> Histórico de Pedidos
+    </h1>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-info-circle"></i> Você ainda não fez nenhum pedido.
+            <a asp-controller="Menu" asp-action="Index" class="alert-link">Faça seu primeiro pedido agora!</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead style="background-color: #C8102E; color: white;">
+                    <tr>
+                        <th><i class="bi bi-hash"></i> ID</th>
+                        <th><i class="bi bi-calendar"></i> Data</th>
+                        <th><i class="bi bi-coin"></i> Total</th>
+                        <th><i class="bi bi-info-circle"></i> Status</th>
+                        <th class="text-center"><i class="bi bi-eye"></i> Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var pedido in Model.OrderByDescending(p => p.Data))
+                    {
+                        <tr>
+                            <td><strong>#@pedido.Id</strong></td>
+                            <td>@pedido.Data.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="fw-bold text-danger">R$ @pedido.Total.ToString("F2")</td>
+                            <td>
+                                @{
+                                    var badgeClass = pedido.Status == TortilhaNaRua.Core.Enums.StatusPedido.Recebido ? "bg-danger" :
+                                                     pedido.Status == TortilhaNaRua.Core.Enums.StatusPedido.EmPreparo ? "bg-warning" :
+                                                     pedido.Status == TortilhaNaRua.Core.Enums.StatusPedido.Pronto ? "bg-info" : "bg-success";
+                                }
+                                <span class="badge @badgeClass">@pedido.Status.ToString()</span>
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="Detalhes" asp-route-id="@pedido.Id" class="btn btn-sm btn-primary">
+                                    <i class="bi bi-eye"></i> Detalhes
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <a asp-controller="Menu" asp-action="Index" class="btn btn-outline-secondary mt-3">
+        <i class="bi bi-arrow-left"></i> Voltar ao Cardápio
+    </a>
+</div>

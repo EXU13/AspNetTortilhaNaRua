@@ -1,0 +1,22 @@
+# 1. Cria a solution e os projetos (como solicitado)
+dotnet new sln -n TortilhaNaRua
+dotnet new mvc -n TortilhaNaRua.Web
+dotnet new classlib -n TortilhaNaRua.Core
+dotnet new classlib -n TortilhaNaRua.Data
+dotnet sln add TortilhaNaRua.Web/TortilhaNaRua.Web.csproj
+dotnet sln add TortilhaNaRua.Core/TortilhaNaRua.Core.csproj
+dotnet sln add TortilhaNaRua.Data/TortilhaNaRua.Data.csproj
+
+# 2. Adiciona referências entre projetos (como solicitado)
+cd TortilhaNaRua.Web
+dotnet add reference ../TortilhaNaRua.Core/TortilhaNaRua.Core.csproj
+dotnet add reference ../TortilhaNaRua.Data/TortilhaNaRua.Data.csproj
+cd ..
+
+# 3. Adiciona os pacotes Entity Framework e Identity (como solicitado)
+cd TortilhaNaRua.Data
+dotnet add package Microsoft.EntityFrameworkCore.SqlServer
+dotnet add package Microsoft.EntityFrameworkCore.Tools
+# Adiciona referências necessárias para o EF e Models
+dotnet add reference ../TortilhaNaRua.Core/TortilhaNaRua.Core.csproj
+cd ..
